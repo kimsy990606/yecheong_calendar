@@ -1,0 +1,82 @@
+<% const paymentRequired = Boolean(event?.payment_required) || Number(event?.fee_amount || 0) > 0; %>
+
+<div class="row space-between" style="align-items:center; margin-bottom:10px;">
+  <div class="muted">
+    <b><%- event?.title || '' %></b>
+    <span style="margin-left:8px;">총 <%= (registrations || []).length %>명</span>
+    <% if (paymentRequired) { %>
+      <span class="pill" style="margin-left:8px;">신청료 <%= Number(event?.fee_amount || 0).toLocaleString('ko-KR') %>원</span>
+    <% } %>
+  </div>
+  <button type="button" class="btn btn-ghost" id="filterYesarangBtn" data-current="<%- filter_yesarang || '' %>">
+    예사랑: <%= filter_yesarang ? filter_yesarang : '전체' %>
+  </button>
+</div>
+
+<% if ((registrations || []).length === 0) { %>
+  <p class="muted">아직 신청자가 없습니다.</p>
+<% } else { %>
+  <table class="table" id="regTable">
+    <thead>
+      <tr>
+        <th>이름</th>
+        <th>기수</th>
+        <th>예사랑</th>
+        <th>전화번호</th>
+        <% if (paymentRequired) { %>
+          <th>식별코드</th>
+          <th>납부</th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% let _lastGroup = null; %>
+      <% registrations.forEach(function(r){ %>
+        <% const _grp = (r.yesarang_norm || '').toString(); %>
+        <% if (_grp !== _lastGroup && !filter_yesarang) { %>
+          <% _lastGroup = _grp; %>
+          <tr class="group-row">
+            <td colspan="<%= paymentRequired ? 6 : 4 %>">
+              <b>예사랑: <%- (r.yesarang || '(미입력)') %></b>
+            </td>
+          </tr>
+        <% } %>
+
+        <tr>
+          <td><%- r.name || '' %></td>
+          <td><%- r.generation || '' %></td>
+          <td><%- r.yesarang || '' %></td>
+          <td><%- r.phone || '' %></td>
+          <% if (paymentRequired) { %>
+            <td><code><%- r.pay_code || '' %></code></td>
+            <td>
+              <% if (r.paid) { %>
+                <span class="badge badge-ok">납부</span>
+              <% } else { %>
+                <span class="badge badge-warn">미납</span>
+              <% } %>
+            </td>
+          <% } %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<% if (paymentRequired) { %>
+  <hr style="margin:14px 0; border:none; border-top:1px solid #e5e7eb;" />
+  <div class="row gap" style="align-items:flex-end; justify-content:flex-start;">
+    <form id="csvUploadForm" enctype="multipart/form-data">
+      <label class="muted" style="display:block; margin-bottom:6px;">입금내역 업로드 (CSV/XLSX)</label>
+      <div class="row gap" style="align-items:center;">
+        <input type="file" name="file" accept=".csv,.xlsx,.xls" required />
+        <label class="muted" style="display:flex; align-items:center; gap:6px;">
+          <input type="checkbox" name="reset" value="1" />
+          이 파일 기준으로 납부상태 재계산
+        </label>
+        <button type="submit" class="btn btn-secondary">업로드</button>
+      </div>
+      <p class="muted" style="margin-top:6px;">⚠️ 미납 판단이 정확하려면, 이 이벤트 기간을 충분히 포함한 거래내역 파일을 업로드하세요.</p>
+    </form>
+  </div>
+<% } %>
