@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>여청 캘린더 - 관리자</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">여청 캘린더 (관리자)</h1>
+    <div class="actions">
+      <button class="btn" id="openAdd">이벤트 추가</button>
+      <a class="btn btn-ghost" href="/">사용자 페이지</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (!events || events.length === 0) { %>
+      <p class="muted">아직 등록된 이벤트가 없어요.</p>
+    <% } %>
+
+    <section class="grid">
+      <% (events || []).forEach(function(ev){ %>
+        <article class="card" data-event-id="<%= ev.id %>">
+          <div class="card-head">
+            <h3 class="card-title"><%- ev.title || '제목 없음' %></h3>
+            <% if (ev.date) { %>
+              <span class="pill"><%= new Date(ev.date).toLocaleDateString('ko-KR') %></span>
+            <% } %>
+          </div>
+          <p class="desc"><%- ev.description || '' %></p>
+          <% if (ev.payment_required || (ev.fee_amount && Number(ev.fee_amount) > 0)) { %>
+            <p class="muted">신청료 있음 (<%= Number(ev.fee_amount || 0).toLocaleString('ko-KR') %>원)</p>
+          <% } else { %>
+            <p class="muted">신청료 없음</p>
+          <% } %>
+          <div class="row gap">
+            <button class="btn btn-secondary btn-list" data-id="<%= ev.id %>">명단 확인</button>
+            <button class="btn btn-danger btn-del" data-id="<%= ev.id %>">삭제(X)</button>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+
+  <!-- 이벤트 추가 모달 -->
+  <dialog id="addModal" class="modal">
+    <form method="post" action="/admin/add" class="modal-card">
+      <h2 class="modal-title">이벤트 추가</h2>
+      <div class="field">
+        <label>제목</label>
+        <input name="title" required placeholder="예: 청년 예배" />
+      </div>
+      <div class="field">
+        <label>설명</label>
+        <textarea name="description" placeholder="설명 입력..."></textarea>
+      </div>
+      <div class="field">
+        <label>날짜</label>
+        <input type="date" name="date" />
+      </div>
+
+      <div class="field">
+        <label>신청료</label>
+        <div class="row gap" style="align-items:center;">
+          <label style="display:flex; gap:6px; align-items:center;">
+            <input type="radio" name="payment_required" value="false" checked />
+            없음
+          </label>
+          <label style="display:flex; gap:6px; align-items:center;">
+            <input type="radio" name="payment_required" value="true" />
+            있음
+          </label>
+          <input name="fee_amount" id="feeAmount" placeholder="금액(원)" inputmode="numeric" style="max-width:140px;" />
+        </div>
+        <p class="muted" style="margin-top:6px;">신청료가 있는 이벤트는 신청 완료 후 식별코드를 제공합니다.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeAdd">취소</button>
+        <button type="submit" class="btn btn-primary">추가</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 명단 모달 -->
+  <dialog id="listModal" class="modal">
+    <article class="modal-card" id="listContainer">
+      <h2 class="modal-title">신청자 명단</h2>
+      <div id="listBody" class="scroll"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeList">닫기</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "reservation-system",
+  "version": "1.0.0",
+  "description": "Simple Supabase-backed reservation system",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "body-parser": "^1.20.2",
+    "csv-parse": "^5.6.0",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

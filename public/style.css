@@ -1,0 +1,119 @@
+/* ================================
+   High-Contrast Light Theme Override
+   (가독성 우선: 밝은 배경 + 진한 글자)
+   ================================ */
+
+/* 전체 배경/글자 */
+.admin-link{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 10px;
+  background: rgba(255,255,255,.9);
+  text-decoration: none;
+  font-size: 14px;
+  z-index: 9999;
+}
+
+
+body { background:#ffffff !important; color:#111827 !important; }
+.header { background:#ffffff !important; border-bottom:1px solid #e5e7eb !important; }
+.title { color:#111827 !important; }
+
+/* 카드/그리드 */
+.card {
+  background:#ffffff !important;
+  border:1px solid #e5e7eb !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04) !important;
+}
+.card-title { color:#111827 !important; }
+.desc { color:#1f2937 !important; }
+.pill { color:#111827 !important; border-color:#e5e7eb !important; }
+
+/* 버튼 (명확한 대비) */
+.btn { background:#ffffff !important; border:1px solid #d1d5db !important; color:#111827 !important; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background:#2563eb !important; border-color:#2563eb !important; color:#ffffff !important; }
+.btn-secondary { background:#059669 !important; border-color:#059669 !important; color:#ffffff !important; }
+.btn-danger { background:#dc2626 !important; border-color:#dc2626 !important; color:#ffffff !important; }
+.btn-ghost { background:transparent !important; color:#111827 !important; }
+
+/* 입력/라벨/플레이스홀더 (신청 모달 포함) */
+.field label { color:#111827 !important; font-weight:700; }
+.field input, .field textarea {
+  background:#ffffff !important; color:#111827 !important;
+  border:1px solid #d1d5db !important;
+}
+.field input::placeholder, .field textarea::placeholder { color:#6b7280 !important; }
+
+/* 모달(관리자 명단/신청 모달 모두) */
+.modal-card {
+  background:#ffffff !important; color:#111827 !important;
+  border:1px solid #e5e7eb !important;
+}
+.modal-title { color:#111827 !important; font-weight:900 !important; }
+.modal::backdrop { background:rgba(0,0,0,0.35) !important; }
+
+/* 명단 표(관리자 모달) */
+#listModal .table th,
+#listModal .table td { color:#111827 !important; }
+#listModal .table thead th { background:#f3f4f6 !important; font-weight:800; }
+#listModal .table tbody tr:nth-child(even){ background:#f9fafb !important; }
+#listModal .table tbody tr:hover{ background:#eef2ff !important; }
+#listModal .table th, 
+#listModal .table td { border-bottom:1px solid #e5e7eb !important; }
+
+/* 토스트(알림) */
+.toast {
+  background:#111827 !important; color:#ffffff !important;
+  border:1px solid rgba(0,0,0,0.2) !important;
+}
+
+/* ================================
+   Minimal layout helpers (기능 UI를 위한 기본 레이아웃)
+   ================================ */
+.container { max-width: 980px; margin: 0 auto; padding: 16px; }
+.header { padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.actions { display:flex; gap: 8px; align-items: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { padding: 14px; border-radius: 14px; }
+.card-head { display:flex; align-items:center; justify-content: space-between; gap: 8px; }
+.desc { margin: 8px 0; }
+.pill { font-size: 12px; padding: 4px 8px; border: 1px solid #e5e7eb; border-radius: 999px; }
+
+.btn { padding: 8px 12px; border-radius: 12px; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.field { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+.field input, .field textarea { padding: 10px; border-radius: 12px; }
+.field textarea { min-height: 90px; resize: vertical; }
+
+.modal { border: none; padding: 0; }
+.modal-card { padding: 16px; border-radius: 16px; min-width: min(620px, 94vw); }
+.modal-actions { display:flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+.scroll { max-height: 62vh; overflow: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px 10px; text-align: left; }
+
+.row { display:flex; }
+.gap { gap: 8px; }
+.space-between { justify-content: space-between; }
+
+.code-box { display:flex; align-items:center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid #e5e7eb; border-radius: 14px; margin: 12px 0; }
+.code-box code { font-size: 18px; font-weight: 900; }
+
+.badge { display:inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid #e5e7eb; }
+.badge-ok { background:#dcfce7 !important; color:#065f46 !important; border-color:#a7f3d0 !important; }
+.badge-warn { background:#fef9c3 !important; color:#854d0e !important; border-color:#fde68a !important; }
+
+/* Admin - group rows (예사랑 카테고리) */
+.group-row td{
+  background:#f9fafb !important;
+  border-top:1px solid #e5e7eb !important;
+}
+
+.muted { color:#6b7280; }

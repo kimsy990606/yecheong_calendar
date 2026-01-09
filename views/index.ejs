@@ -1,0 +1,92 @@
+<!doctype html> <html lang="ko"> <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>여청 캘린더</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">여청 캘린더</h1>
+
+    <div class="actions">
+      <a href="/admin" class="admin-link">관리자로 로그인하기</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (!events || events.length === 0) { %>
+      <p class="muted">아직 등록된 이벤트가 없어요.</p>
+    <% } %>
+
+    <section class="grid">
+      <% (events || []).forEach(function(ev){ %>
+        <article class="card" data-event-id="<%= ev.id %>" data-event-title="<%- ev.title || '' %>">
+          <div class="card-head">
+            <h3 class="card-title"><%- ev.title || '제목 없음' %></h3>
+            <% if (ev.date) { %>
+              <span class="pill"><%= new Date(ev.date).toLocaleDateString('ko-KR') %></span>
+            <% } %>
+          </div>
+          <p class="desc"><%- ev.description || '' %></p>
+          <% if (ev.payment_required || (ev.fee_amount && Number(ev.fee_amount) > 0)) { %>
+            <p class="muted">신청료 있음 (<%= Number(ev.fee_amount || 0).toLocaleString('ko-KR') %>원)</p>
+          <% } %>
+          <button class="btn btn-primary btn-apply" data-id="<%= ev.id %>">신청하기</button>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+
+  <!-- 신청 모달 -->
+  <dialog id="applyModal" class="modal">
+    <form method="post" action="/register" class="modal-card">
+      <h2 class="modal-title">이벤트 신청</h2>
+      <input type="hidden" name="event_id" id="eventIdInput" />
+      <div class="field">
+        <label>이름</label>
+        <input name="name" required placeholder="홍길동" />
+      </div>
+      <div class="field">
+        <label>기수(선택)</label>
+        <input name="generation" placeholder="41기" />
+      </div>
+      <div class="field">
+        <label>소속 예사랑</label>
+        <input name="yesarang" required placeholder="(예시: 주앙기)" />
+      </div>
+      <div class="field">
+        <label>전화번호</label>
+        <input name="phone" required placeholder="01012345678" inputmode="numeric" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeApply">취소</button>
+        <button type="submit" class="btn btn-primary">신청</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 신청료 이벤트: 식별코드 안내 모달 -->
+  <dialog id="codeModal" class="modal">
+    <article class="modal-card">
+      <h2 class="modal-title">신청 완료 (신청료 납부 필요)</h2>
+      <p class="muted">계좌이체 시 <b>받는통장표시/메모</b>에 아래 식별코드를 입력해주세요.</p>
+      <div class="code-box">
+        <code id="payCodeText"><%- pay_code || '' %></code>
+        <button type="button" class="btn btn-secondary" id="copyPayCode">복사</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="closeCode">확인</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    window.__SUCCESS__ = "<%- success || '' %>";
+    window.__PAY_CODE__ = "<%- pay_code || '' %>";
+  </script>
+  <script src="/main.js"></script>
+</body>
+</html>
